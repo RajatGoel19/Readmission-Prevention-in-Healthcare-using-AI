@@ -1,5 +1,14 @@
 # Readmission Prevention in Healthcare Using AI
 
+## Correction (December 2026)
+
+An independent audit found two errors in the notebook behind the published paper, and both are fixed in `Readmission_Prevention_in_Healthcare_Using_AI.ipynb`. The version behind the paper is kept as `Readmission_Prevention_in_Healthcare_Using_AI_as_published.ipynb`.
+
+1. Facility IDs were read as numbers, so IDs beginning with 0 lost their leading zero and did not match the hospital file. The join dropped 600 hospitals, including every hospital in Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware and the District of Columbia.
+2. Hospitals with no numeric Excess Readmission Ratio were labelled low risk instead of being excluded (158 hospitals).
+
+With both errors fixed, 2,833 hospitals are modelled and the EBM's cross-validated AUC is 0.703 (published 0.729); the hold-out AUC is 0.734 (published 0.718) and the cross-validated AUC without the star rating is 0.625 (published 0.661). The rerun script and both result files are in `correction_2026-12/`. A correction notice is being prepared for Procedia Computer Science, and the exported tables and figures in this repository still belong to the published run.
+
 ## Research Documentation
 
 This repository serves as the supporting research documentation for the study on hospital readmission prevention using artificial intelligence. It contains the full analytical workflow, source datasets, generated figures, and exported result tables used to examine patterns associated with excess hospital readmissions and to evaluate predictive machine learning models.
@@ -67,7 +76,7 @@ The repository contains the main outputs generated from the study:
 
 Several classification models were evaluated to identify hospitals at higher risk of excessive readmissions. Candidate models include Logistic Regression, Random Forest, Gradient Boosting, SVM with RBF kernel, XGBoost, Explainable Boosting Machine (EBM), and a stacking ensemble.
 
-Based on the exported cross-validation results in `model_cv_results.csv`, the EBM produced the strongest mean ROC-AUC among the tested approaches in the current experiment, achieving an **AUC-ROC of 0.729** while preserving full model interpretability. Logistic Regression performed closely behind EBM, while tree-based ensemble and SVM models provided additional comparison points.
+Based on the exported cross-validation results in `model_cv_results.csv`, the EBM produced the strongest mean ROC-AUC among the tested approaches in the current experiment, achieving an **AUC-ROC of 0.729** in the published analysis (0.703 after the December 2026 correction) while preserving full model interpretability. Logistic Regression performed closely behind EBM, while tree-based ensemble and SVM models provided additional comparison points.
 
 The current workflow also includes hold-out baseline comparisons in `baseline_comparison.csv`. These compare the selected model against majority-class and stratified-random dummy classifiers, a CMS Overall Star Rating-only logistic model, a same-period ERR rule comparator, and a full-feature Logistic Regression model.
 

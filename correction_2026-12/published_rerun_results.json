@@ -1,0 +1,37 @@
+{
+ "mode": "published",
+ "seconds": 336,
+ "merged_facilities": 2485,
+ "modelled_hospitals": 2485,
+ "high_risk": 1145,
+ "train": 1863,
+ "test": 622,
+ "star_missing_modelled": 0,
+ "cv_auc": {
+  "EBM": 0.729,
+  "LogisticRegression": 0.7249,
+  "Stacking": 0.7219,
+  "GradientBoosting": 0.7104,
+  "SVM_RBF": 0.7068,
+  "RandomForest": 0.6877,
+  "XGBoost": 0.6574
+ },
+ "selected": "EBM",
+ "holdout_auc_selected": 0.7185,
+ "cv_auc_no_star": {
+  "EBM": 0.6606,
+  "LogisticRegression": 0.6557,
+  "GradientBoosting": 0.6419,
+  "SVM_RBF": 0.6436,
+  "RandomForest": 0.605
+ },
+ "holdout_table": {
+  "Dummy_majority_class": 0.5,
+  "Dummy_stratified_random": 0.5106,
+  "Logistic_CMS_star_only": 0.7043,
+  "Rule_any_measure_ERR_ge_1": 0.709,
+  "EBM": 0.7185,
+  "LogisticRegression (full features)": 0.7172
+ },
+ "holdout_auc_selected_no_star": 0.6588
+}

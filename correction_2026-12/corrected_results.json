@@ -1,0 +1,75 @@
+{
+ "mode": "corrected",
+ "seconds": 258,
+ "merged_facilities": 3044,
+ "modelled_hospitals": 2833,
+ "high_risk": 1410,
+ "train": 2124,
+ "test": 709,
+ "star_missing_modelled": 0,
+ "cv_auc": {
+  "EBM": 0.7029,
+  "LogisticRegression": 0.7008,
+  "Stacking": 0.699,
+  "GradientBoosting": 0.6879,
+  "SVM_RBF": 0.6819,
+  "RandomForest": 0.6747,
+  "XGBoost": 0.6499
+ },
+ "selected": "EBM",
+ "holdout_auc_selected": 0.734,
+ "cv_auc_no_star": {
+  "EBM": 0.6248,
+  "LogisticRegression": 0.6252,
+  "GradientBoosting": 0.6036,
+  "SVM_RBF": 0.6004,
+  "RandomForest": 0.5664
+ },
+ "holdout_table": {
+  "Dummy_majority_class": 0.5,
+  "Dummy_stratified_random": 0.5106,
+  "Logistic_CMS_star_only": 0.7155,
+  "Rule_any_measure_ERR_ge_1": 0.6545,
+  "EBM": 0.734,
+  "LogisticRegression (full features)": 0.7313
+ },
+ "holdout_auc_selected_no_star": 0.6431,
+ "pr_auc": 0.73,
+ "brier": 0.2094,
+ "thresholds": {
+  "0.4": {
+   "precision": 0.615,
+   "recall": 0.805,
+   "f1": 0.697
+  },
+  "0.5": {
+   "precision": 0.668,
+   "recall": 0.654,
+   "f1": 0.661
+  },
+  "0.6": {
+   "precision": 0.772,
+   "recall": 0.442,
+   "f1": 0.562
+  }
+ },
+ "states_top": {
+  "CA": 250,
+  "TX": 248,
+  "FL": 162,
+  "PA": 124,
+  "NY": 123,
+  "OH": 112
+ },
+ "n_states": 51,
+ "stricter_thresholds": {
+  "1.02": {
+   "prevalence": 0.307,
+   "holdout_auc": 0.7011
+  },
+  "1.05": {
+   "prevalence": 0.136,
+   "holdout_auc": 0.73
+  }
+ }
+}
